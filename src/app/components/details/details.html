@@ -1,0 +1,22 @@
+@if (loading) {
+  <p>Loading...</p>
+}
+
+@if (album) {
+  <h2>{{ album.title }}</h2>
+
+  <p><b>Artist:</b> {{ album.artist }}</p>
+  <p><b>Category:</b> {{ album.category }}</p>
+
+  <h3>Tracks</h3>
+
+  <ul>
+    @for (track of album.tracks; track track.order) {
+      <li>
+        {{ track.order }} - {{ track.title }}
+      </li>
+    }
+  </ul>
+
+  <button (click)="goBack()">Back to Search</button>
+}

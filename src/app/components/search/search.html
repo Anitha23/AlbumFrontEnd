@@ -1,0 +1,29 @@
+<h2>Album Search</h2>
+
+<input
+  type="text"
+  [(ngModel)]="searchTerm"
+  placeholder="Search by album, artist or track"
+/>
+
+<button (click)="search()">Search</button>
+
+<div *ngIf="loading">Loading...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<div *ngIf="results.length > 0">
+  <div *ngFor="let album of results" style="border:1px solid #ccc; padding:10px; margin:10px 0">
+
+    <p><b>Artist:</b> {{ album.artist }}</p>
+    <p><b>Album:</b> {{ album.title }}</p>
+
+    <button (click)="viewDetails(album)">
+      View Details
+    </button>
+
+  </div>
+</div>
+
+<div *ngIf="!loading && results.length === 0 && searchTerm">
+  No results found.
+</div>
